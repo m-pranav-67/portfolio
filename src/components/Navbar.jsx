@@ -13,6 +13,7 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import LightModeIcon from "@mui/icons-material/LightMode";
@@ -52,7 +53,7 @@ function Navbar() {
     <Box
       sx={{
         width: 250,
-        backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+        backgroundColor: "background.paper",
         height: "100%",
         display: "flex",
         flexDirection: "column",
@@ -71,13 +72,13 @@ function Navbar() {
           sx={{
             fontFamily: "'Space Grotesk', sans-serif",
             fontWeight: 700,
-            color: darkMode ? "#F8FAFC" : "#0F172A",
+            color: "text.primary",
           }}
         >
           Menu
         </Typography>
         <IconButton onClick={handleDrawerToggle}>
-          <CloseIcon sx={{ color: darkMode ? "#F8FAFC" : "#0F172A" }} />
+          <CloseIcon sx={{ color: "text.primary" }} />
         </IconButton>
       </Box>
       <List sx={{ flexGrow: 1 }}>
@@ -88,16 +89,14 @@ function Navbar() {
             to={item.path}
             onClick={handleDrawerToggle}
             sx={{
-              color: darkMode ? "#CBD5E1" : "#475569",
+              color: "text.secondary",
               textDecoration: "none",
               "&:hover": {
-                backgroundColor: darkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(59, 130, 246, 0.05)",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
               },
               borderBottom:
                 location.pathname === item.path
-                  ? `2px solid #3B82F6`
+                  ? `2px solid ${theme.palette.primary.main}`
                   : "2px solid transparent",
             }}
           >
@@ -108,10 +107,8 @@ function Navbar() {
                   fontWeight: location.pathname === item.path ? 600 : 400,
                   color:
                     location.pathname === item.path
-                      ? "#3B82F6"
-                      : darkMode
-                      ? "#CBD5E1"
-                      : "#475569",
+                      ? "primary.main"
+                      : "text.secondary",
                 },
               }}
             />
@@ -126,18 +123,12 @@ function Navbar() {
       position="sticky"
       elevation={0}
       sx={{
-        background: darkMode ? "#0F172A" : "#FFFFFF",
-        borderBottom: `1px solid ${
-          darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"
-        }`,
+        borderBottom: "1px solid",
+        borderColor: "divider",
         backdropFilter: scrolled ? "blur(10px)" : "none",
         backgroundColor: scrolled
-          ? darkMode
-            ? "rgba(15, 23, 42, 0.9)"
-            : "rgba(255, 255, 255, 0.9)"
-          : darkMode
-          ? "#0F172A"
-          : "#FFFFFF",
+          ? alpha(theme.palette.background.default, 0.9)
+          : "background.default",
         transition: "all 0.3s ease",
       }}
     >
@@ -161,7 +152,7 @@ function Navbar() {
           <Typography
             className="logo-icon"
             sx={{
-              color: darkMode ? "primary.main" : "#3B82F6",
+              color: "primary.main",
               fontFamily: "'Space Grotesk', sans-serif",
               fontWeight: 700,
               fontSize: "2rem",
@@ -179,7 +170,7 @@ function Navbar() {
             className="logo-text"
             sx={{
               ml: 1,
-              color: darkMode ? "#FFFFFF" : "#0F172A",
+              color: "text.primary",
               fontFamily: "'Space Grotesk', sans-serif",
               fontWeight: 700,
               fontSize: "1.6rem",
@@ -187,9 +178,7 @@ function Navbar() {
               transition: "all 0.3s ease",
               "&:hover": {
                 transform: "scale(1.08)",
-                textShadow: darkMode
-                  ? "0 0 12px rgba(255,255,255,0.5)"
-                  : "0 0 12px rgba(0,0,0,0.2)",
+                textShadow: "0 0 12px rgba(0,0,0,0.12)",
               },
             }}
           >
@@ -215,7 +204,7 @@ function Navbar() {
                 sx={{
                   position: "relative",
                   borderRadius: 0,
-                  color: darkMode ? "#CBD5E1" : "#475569",
+                  color: "text.secondary",
                   fontWeight: location.pathname === item.path ? 600 : 400,
                   "&::after": {
                     content: '""',
@@ -224,20 +213,20 @@ function Navbar() {
                     left: 0,
                     width: "0%",
                     height: "2px",
-                    backgroundColor: "#3B82F6",
+                    backgroundColor: "primary.main",
                     transition: "width 0.3s ease",
                   },
                   "&:hover::after": {
                     width: "100%",
                   },
                   "&:hover": {
-                    color: "#3B82F6",
+                    color: "primary.main",
                   },
                   ...(location.pathname === item.path && {
                     "&::after": {
                       width: "100%",
                     },
-                    color: "#3B82F6",
+                    color: "primary.main",
                   }),
                 }}
               >
@@ -250,12 +239,10 @@ function Navbar() {
               onClick={toggleTheme}
               sx={{
                 ml: 2,
-                color: darkMode ? "#F8FAFC" : "#0F172A",
+                color: "text.primary",
                 transition: "all 0.3s ease",
                 "&:hover": {
-                  backgroundColor: darkMode
-                    ? "rgba(59, 130, 246, 0.1)"
-                    : "rgba(59, 130, 246, 0.1)",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
                   transform: "rotate(180deg)",
                 },
               }}
@@ -271,12 +258,10 @@ function Navbar() {
             <IconButton
               onClick={toggleTheme}
               sx={{
-                color: darkMode ? "#F8FAFC" : "#0F172A",
+                color: "text.primary",
                 transition: "all 0.3s ease",
                 "&:hover": {
-                  backgroundColor: darkMode
-                    ? "rgba(59, 130, 246, 0.1)"
-                    : "rgba(59, 130, 246, 0.1)",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
                 },
               }}
             >
@@ -285,12 +270,10 @@ function Navbar() {
             <IconButton
               onClick={handleDrawerToggle}
               sx={{
-                color: darkMode ? "#F8FAFC" : "#0F172A",
+                color: "text.primary",
                 transition: "all 0.3s ease",
                 "&:hover": {
-                  backgroundColor: darkMode
-                    ? "rgba(59, 130, 246, 0.1)"
-                    : "rgba(59, 130, 246, 0.1)",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
                 },
               }}
             >
@@ -310,7 +293,7 @@ function Navbar() {
         }}
         sx={{
           "& .MuiDrawer-paper": {
-            backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+            backgroundColor: "background.default",
           },
         }}
       >

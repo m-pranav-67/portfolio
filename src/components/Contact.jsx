@@ -17,15 +17,21 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import SendIcon from "@mui/icons-material/Send";
-import { useTheme } from "../context/ThemeContext";
+import emailjs from "@emailjs/browser";
+import { Snackbar, Alert } from "@mui/material";
 
 const Contact = () => {
-  const { darkMode } = useTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+  });
+  const [isSending, setIsSending] = useState(false);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
   });
 
   const handleChange = (e) => {
@@ -35,16 +41,60 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormData({ name: "", email: "", subject: "", message: "" });
+
+    const { name, email, subject, message } = formData;
+    if (!name || !email || !subject || !message) {
+      setSnackbar({
+        open: true,
+        message: "Please fill in all required fields.",
+        severity: "error",
+      });
+      return;
+    }
+
+    setIsSending(true);
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: name,
+          from_email: email,
+          subject,
+          message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setSnackbar({
+        open: true,
+        message: "Message sent successfully!",
+        severity: "success",
+      });
+    } catch (error) {
+      setSnackbar({
+        open: true,
+        message: "Failed to send message. Please try again.",
+        severity: "error",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
-        backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+        py: { xs: 6, md: 9 },
+        backgroundColor: "background.default",
       }}
     >
       <Container maxWidth="lg">
@@ -54,7 +104,7 @@ const Contact = () => {
             sx={{
               fontSize: { xs: "2rem", md: "2.5rem" },
               fontWeight: 700,
-              color: darkMode ? "#F8FAFC" : "#0F172A",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -64,7 +114,7 @@ const Contact = () => {
             variant="body1"
             sx={{
               fontSize: { xs: "1rem", md: "1.1rem" },
-              color: darkMode ? "#CBD5E1" : "#475569",
+              color: "text.secondary",
               maxWidth: 700,
               mx: "auto",
             }}
@@ -79,7 +129,7 @@ const Contact = () => {
             <Card
               sx={{
                 height: "100%",
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
@@ -95,7 +145,7 @@ const Contact = () => {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 4,
                   }}
                 >
@@ -128,7 +178,7 @@ const Contact = () => {
                         sx={{
                           fontSize: "0.9rem",
                           fontWeight: 600,
-                          color: darkMode ? "#94A3B8" : "#64748B",
+                          color: "text.secondary",
                           mb: 0.5,
                         }}
                       >
@@ -138,7 +188,7 @@ const Contact = () => {
                         variant="body1"
                         sx={{
                           fontSize: "1rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                         }}
                       >
                         pranavm132@gmail.com
@@ -171,7 +221,7 @@ const Contact = () => {
                         sx={{
                           fontSize: "0.9rem",
                           fontWeight: 600,
-                          color: darkMode ? "#94A3B8" : "#64748B",
+                          color: "text.secondary",
                           mb: 0.5,
                         }}
                       >
@@ -182,7 +232,7 @@ const Contact = () => {
                         target="_blank"
                         sx={{
                           fontSize: "1rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                           textDecoration: "none",
                           "&:hover": {
                             color: "#3B82F6",
@@ -220,7 +270,7 @@ const Contact = () => {
                         sx={{
                           fontSize: "0.9rem",
                           fontWeight: 600,
-                          color: darkMode ? "#94A3B8" : "#64748B",
+                          color: "text.secondary",
                           mb: 0.5,
                         }}
                       >
@@ -231,7 +281,7 @@ const Contact = () => {
                         target="_blank"
                         sx={{
                           fontSize: "1rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                           textDecoration: "none",
                           "&:hover": {
                             color: "#3B82F6",
@@ -269,7 +319,7 @@ const Contact = () => {
                         sx={{
                           fontSize: "0.9rem",
                           fontWeight: 600,
-                          color: darkMode ? "#94A3B8" : "#64748B",
+                          color: "text.secondary",
                           mb: 0.5,
                         }}
                       >
@@ -279,7 +329,7 @@ const Contact = () => {
                         variant="body1"
                         sx={{
                           fontSize: "1rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                         }}
                       >
                         Tamil Nadu, India
@@ -295,7 +345,7 @@ const Contact = () => {
             <Card
               sx={{
                 height: "100%",
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
@@ -311,7 +361,7 @@ const Contact = () => {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 4,
                   }}
                 >
@@ -330,8 +380,7 @@ const Contact = () => {
                         required
                         sx={{
                           "& .MuiOutlinedInput-root": {
-                            backgroundColor: "rgba(15, 23, 42, 0.5)",
-                            borderRadius: 2,
+                              borderRadius: 2,
                             "&:hover fieldset": {
                               borderColor: "#3B82F6",
                             },
@@ -340,13 +389,13 @@ const Contact = () => {
                             },
                           },
                           "& .MuiInputLabel-root": {
-                            color: darkMode ? "#94A3B8" : "#64748B",
+                            color: "text.secondary",
                             "&.Mui-focused": {
                               color: "#3B82F6",
                             },
                           },
                           "& .MuiOutlinedInput-input": {
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                           },
                         }}
                       />
@@ -362,8 +411,7 @@ const Contact = () => {
                         required
                         sx={{
                           "& .MuiOutlinedInput-root": {
-                            backgroundColor: "rgba(15, 23, 42, 0.5)",
-                            borderRadius: 2,
+                              borderRadius: 2,
                             "&:hover fieldset": {
                               borderColor: "#3B82F6",
                             },
@@ -372,13 +420,13 @@ const Contact = () => {
                             },
                           },
                           "& .MuiInputLabel-root": {
-                            color: darkMode ? "#94A3B8" : "#64748B",
+                            color: "text.secondary",
                             "&.Mui-focused": {
                               color: "#3B82F6",
                             },
                           },
                           "& .MuiOutlinedInput-input": {
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                           },
                         }}
                       />
@@ -393,8 +441,7 @@ const Contact = () => {
                         required
                         sx={{
                           "& .MuiOutlinedInput-root": {
-                            backgroundColor: "rgba(15, 23, 42, 0.5)",
-                            borderRadius: 2,
+                              borderRadius: 2,
                             "&:hover fieldset": {
                               borderColor: "#3B82F6",
                             },
@@ -403,13 +450,13 @@ const Contact = () => {
                             },
                           },
                           "& .MuiInputLabel-root": {
-                            color: darkMode ? "#94A3B8" : "#64748B",
+                            color: "text.secondary",
                             "&.Mui-focused": {
                               color: "#3B82F6",
                             },
                           },
                           "& .MuiOutlinedInput-input": {
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                           },
                         }}
                       />
@@ -426,8 +473,7 @@ const Contact = () => {
                         required
                         sx={{
                           "& .MuiOutlinedInput-root": {
-                            backgroundColor: "rgba(15, 23, 42, 0.5)",
-                            borderRadius: 2,
+                              borderRadius: 2,
                             "&:hover fieldset": {
                               borderColor: "#3B82F6",
                             },
@@ -436,13 +482,13 @@ const Contact = () => {
                             },
                           },
                           "& .MuiInputLabel-root": {
-                            color: darkMode ? "#94A3B8" : "#64748B",
+                            color: "text.secondary",
                             "&.Mui-focused": {
                               color: "#3B82F6",
                             },
                           },
                           "& .MuiOutlinedInput-input": {
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                           },
                         }}
                       />
@@ -454,9 +500,10 @@ const Contact = () => {
                         fullWidth
                         size="large"
                         startIcon={<SendIcon />}
+                        disabled={isSending}
                         sx={{
                           backgroundColor: "#3B82F6",
-                          color: darkMode ? "#F8FAFC" : "#0F172A",
+                          color: "text.primary",
                           fontWeight: 600,
                           py: 1.5,
                           textTransform: "none",
@@ -470,7 +517,7 @@ const Contact = () => {
                           },
                         }}
                       >
-                        Send Message
+                        {isSending ? "Sending..." : "Send Message"}
                       </Button>
                     </Grid>
                   </Grid>
@@ -480,6 +527,20 @@ const Contact = () => {
           </Grid>
         </Grid>
       </Container>
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      >
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity}
+          sx={{ width: "100%" }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

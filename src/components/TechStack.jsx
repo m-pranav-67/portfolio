@@ -6,7 +6,6 @@ import TerminalIcon from "@mui/icons-material/Terminal";
 import BuildIcon from "@mui/icons-material/Build";
 import CloudQueueIcon from "@mui/icons-material/CloudQueue";
 import DeveloperModeIcon from "@mui/icons-material/DeveloperMode";
-import { useTheme } from "../context/ThemeContext";
 
 const techCards = [
   {
@@ -42,11 +41,10 @@ const techCards = [
 ];
 
 function TechStack() {
-  const { darkMode } = useTheme();
   return (
-    <Container maxWidth="lg" sx={{ py: 8 }}>
+    <Container maxWidth="lg" sx={{ py: 6 }}>
       <Box sx={{ textAlign: { xs: "center", md: "left" }, mb: 4 }}>
-        <Typography variant="h4" sx={{ fontWeight: 700, color: darkMode ? "#F8FAFC" : "#0F172A", mb: 1 }}>
+        <Typography variant="h4" sx={{ fontWeight: 700, color: "text.primary", mb: 1 }}>
           Technology Stack
         </Typography>
         <Typography variant="subtitle1" sx={{ color: "text.secondary", maxWidth: 720, mx: { xs: "auto", md: 0 } }}>
@@ -64,7 +62,7 @@ function TechStack() {
                 minHeight: 220,
                 borderRadius: 3,
                 border: "1px solid rgba(59,130,246,0.16)",
-                bgcolor: darkMode ? "#0F172A" : "#FFFFFF",
+                bgcolor: "background.default",
                 transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
                 '&:hover': {
                   transform: "translateY(-6px)",
@@ -75,26 +73,60 @@ function TechStack() {
             >
               <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
                 {icon}
-                <Typography variant="h6" sx={{ fontWeight: 700, color: darkMode ? "#F8FAFC" : "#0F172A" }}>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
                   {title}
                 </Typography>
               </Stack>
               <Divider sx={{ borderColor: "rgba(148,163,184,0.24)", mb: 2 }} />
-              <Stack direction="row" flexWrap="wrap" gap={1}>
-                {chips.map((chip) => (
-                  <Chip
-                    key={chip}
-                    label={chip}
-                    size="small"
-                    sx={{
-                      bgcolor: "rgba(59,130,246,0.12)",
-                      color: "#E2E8F0",
-                      border: "1px solid rgba(59,130,246,0.22)",
-                      fontWeight: 500,
-                    }}
-                  />
-                ))}
-              </Stack>
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  gap: 1,
+                  alignItems: "start",
+                }}
+              >
+                {chips.map((chip, index) => {
+                  const chipSx = {
+                    bgcolor: "rgba(59,130,246,0.12)",
+                    color: "text.primary",
+                    border: "1px solid rgba(59,130,246,0.22)",
+                    fontWeight: 500,
+                    px: 1.25,
+                    py: 0.7,
+                    minWidth: 0,
+                    maxWidth: "100%",
+                    whiteSpace: "normal",
+                    wordBreak: "break-word",
+                    m: 0,
+                  };
+
+                  if (title === "Frontend") {
+                    if (index === 0) {
+                      chipSx.gridColumn = 1;
+                      chipSx.gridRow = 1;
+                    } else if (index === 1) {
+                      chipSx.gridColumn = 1;
+                      chipSx.gridRow = 2;
+                    } else if (index === 2) {
+                      chipSx.gridColumn = 1;
+                      chipSx.gridRow = 3;
+                    } else if (index === 3) {
+                      chipSx.gridColumn = 2;
+                      chipSx.gridRow = 1;
+                    }
+                  }
+
+                  return (
+                    <Chip
+                      key={chip}
+                      label={chip}
+                      size="small"
+                      sx={chipSx}
+                    />
+                  );
+                })}
+              </Box>
             </Paper>
           </Grid>
         ))}

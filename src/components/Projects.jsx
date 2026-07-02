@@ -73,18 +73,18 @@ const Projects = () => {
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
-        backgroundColor: "#0F172A",
+        py: { xs: 6, md: 9 },
+        backgroundColor: "background.default",
       }}
     >
       <Container maxWidth="lg">
-        <Box sx={{ textAlign: "center", mb: { xs: 6, md: 8 } }}>
+        <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
           <Typography
             variant="h2"
             sx={{
               fontSize: { xs: "2rem", md: "2.5rem" },
               fontWeight: 700,
-              color: "#F8FAFC",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -94,7 +94,7 @@ const Projects = () => {
             variant="body1"
             sx={{
               fontSize: { xs: "1rem", md: "1.1rem" },
-              color: "#CBD5E1",
+              color: "text.secondary",
               maxWidth: 600,
               mx: "auto",
             }}
@@ -108,7 +108,7 @@ const Projects = () => {
             <Grid item xs={12} key={index}>
               <Card
                 sx={{
-                  backgroundColor: "#1E293B",
+                  backgroundColor: "background.paper",
                   borderRadius: 3,
                   overflow: "hidden",
                   transition: "all 0.3s ease",
@@ -116,23 +116,23 @@ const Projects = () => {
                     transform: "translateY(-4px)",
                     boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                   },
-                  border: "1px solid rgba(59, 130, 246, 0.1)",
+                  border: "1px solid rgba(15, 23, 42, 0.12)",
                 }}
               >
                 <Box
                   sx={{
                     height: { xs: 200, md: 250 },
-                    backgroundColor: "#0F172A",
+                    backgroundColor: "background.default",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    borderBottom: "1px solid rgba(59, 130, 246, 0.1)",
+                    borderBottom: "1px solid rgba(15, 23, 42, 0.12)",
                   }}
                 >
                   <Typography
                     variant="h6"
                     sx={{
-                      color: "#3B82F6",
+                      color: "primary.main",
                       fontSize: "1.2rem",
                       fontWeight: 500,
                     }}
@@ -147,7 +147,7 @@ const Projects = () => {
                     sx={{
                       fontSize: { xs: "1.5rem", md: "1.75rem" },
                       fontWeight: 700,
-                      color: "#F8FAFC",
+                      color: "text.primary",
                       mb: 2,
                     }}
                   >
@@ -158,7 +158,7 @@ const Projects = () => {
                     variant="body1"
                     sx={{
                       fontSize: { xs: "0.95rem", md: "1rem" },
-                      color: "#CBD5E1",
+                      color: "text.secondary",
                       mb: 3,
                       lineHeight: 1.6,
                     }}
@@ -172,7 +172,7 @@ const Projects = () => {
                       sx={{
                         fontSize: "1rem",
                         fontWeight: 600,
-                        color: "#3B82F6",
+                        color: "primary.main",
                         mb: 1,
                       }}
                     >
@@ -182,7 +182,7 @@ const Projects = () => {
                       variant="body2"
                       sx={{
                         fontSize: { xs: "0.9rem", md: "0.95rem" },
-                        color: "#94A3B8",
+                        color: "text.secondary",
                         lineHeight: 1.6,
                       }}
                     >
@@ -196,7 +196,7 @@ const Projects = () => {
                       sx={{
                         fontSize: "1rem",
                         fontWeight: 600,
-                        color: "#3B82F6",
+                        color: "primary.main",
                         mb: 1,
                       }}
                     >
@@ -206,7 +206,7 @@ const Projects = () => {
                       variant="body2"
                       sx={{
                         fontSize: { xs: "0.9rem", md: "0.95rem" },
-                        color: "#94A3B8",
+                        color: "text.secondary",
                         lineHeight: 1.6,
                       }}
                     >
@@ -220,7 +220,7 @@ const Projects = () => {
                       sx={{
                         fontSize: "1rem",
                         fontWeight: 600,
-                        color: "#F8FAFC",
+                        color: "text.primary",
                         mb: 2,
                       }}
                     >
@@ -232,8 +232,8 @@ const Projects = () => {
                           key={techIndex}
                           label={tech}
                           sx={{
-                            backgroundColor: "rgba(59, 130, 246, 0.1)",
-                            color: "#3B82F6",
+                            backgroundColor: "rgba(15, 23, 42, 0.04)",
+                            color: "primary.main",
                             border: "1px solid rgba(59, 130, 246, 0.3)",
                             fontWeight: 500,
                             fontSize: "0.85rem",
@@ -249,7 +249,7 @@ const Projects = () => {
                       sx={{
                         fontSize: "1rem",
                         fontWeight: 600,
-                        color: "#F8FAFC",
+                        color: "text.primary",
                         mb: 2,
                       }}
                     >
@@ -278,7 +278,7 @@ const Projects = () => {
                               width: 6,
                               height: 6,
                               borderRadius: "50%",
-                              backgroundColor: "#3B82F6",
+                              backgroundColor: "primary.main",
                               mr: 2,
                               flexShrink: 0,
                             }}
@@ -287,7 +287,7 @@ const Projects = () => {
                             variant="body2"
                             sx={{
                               fontSize: "0.9rem",
-                              color: "#CBD5E1",
+                              color: "text.secondary",
                             }}
                           >
                             {feature}
@@ -300,7 +300,7 @@ const Projects = () => {
                   <Divider
                     sx={{
                       my: 3,
-                      borderColor: "rgba(255, 255, 255, 0.08)",
+                      borderColor: "divider",
                     }}
                   />
 
@@ -314,15 +314,15 @@ const Projects = () => {
                       href={project.github}
                       target="_blank"
                       sx={{
-                        backgroundColor: "#3B82F6",
-                        color: "#F8FAFC",
+                        backgroundColor: "primary.main",
+                        color: "common.white",
                         fontWeight: 600,
                         py: 1.5,
                         px: 3,
                         textTransform: "none",
                         borderRadius: 2,
                         "&:hover": {
-                          backgroundColor: "#2563EB",
+                          backgroundColor: "primary.dark",
                         },
                       }}
                     >
@@ -334,14 +334,14 @@ const Projects = () => {
                       disabled
                       sx={{
                         borderColor: "rgba(59, 130, 246, 0.5)",
-                        color: "#94A3B8",
+                        color: "text.secondary",
                         fontWeight: 600,
                         py: 1.5,
                         px: 3,
                         textTransform: "none",
                         borderRadius: 2,
                         "&:hover": {
-                          borderColor: "#3B82F6",
+                          borderColor: "primary.main",
                           backgroundColor: "rgba(59, 130, 246, 0.05)",
                         },
                       }}

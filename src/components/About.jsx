@@ -1,14 +1,12 @@
 import { Container, Typography, Grid, Paper, Box, Stack, Divider } from "@mui/material";
-import { useTheme } from "../context/ThemeContext";
 
 function About() {
-  const { darkMode } = useTheme();
   return (
-    <Container maxWidth="lg" sx={{ py: 8 }}>
+    <Container maxWidth="lg" sx={{ py: 6 }}>
       <Box sx={{ mb: 5, textAlign: { xs: "center", md: "left" } }}>
         <Typography
           variant="h4"
-          sx={{ fontWeight: 700, color: darkMode ? "#F8FAFC" : "#0F172A", mb: 1 }}
+          sx={{ fontWeight: 700, color: "text.primary", mb: 1 }}
         >
           Get To Know Me
         </Typography>
@@ -38,7 +36,7 @@ function About() {
               p: 4,
               borderRadius: 3,
               border: "1px solid rgba(59,130,246,0.18)",
-              bgcolor: darkMode ? "#0F172A" : "#FFFFFF",
+              bgcolor: "background.paper",
               height: "100%",
               transition: "all 0.3s ease",
               "&:hover": {
@@ -118,7 +116,7 @@ function About() {
               p: 4,
               borderRadius: 3,
               border: "1px solid rgba(59,130,246,0.18)",
-              bgcolor: darkMode ? "#0F172A" : "#FFFFFF",
+              bgcolor: "background.paper",
               transition: "all 0.3s ease",
               "&:hover": {
                 transform: "translateY(-4px)",

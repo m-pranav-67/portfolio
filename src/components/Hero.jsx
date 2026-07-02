@@ -13,15 +13,13 @@ import {
 } from "@mui/material";
 
 import { Link } from "react-router-dom";
-import { useTheme } from "../context/ThemeContext";
 
 function Hero() {
-  const { darkMode } = useTheme();
   return (
     <Container
       maxWidth="lg"
       sx={{
-        py: 8,
+        py: 6,
         minHeight: "calc(100vh - 80px)",
       }}
     >
@@ -36,7 +34,7 @@ function Hero() {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              bgcolor: darkMode ? "#0F172A" : "#FFFFFF",
+              bgcolor: "background.default",
               border: "1px solid rgba(59,130,246,0.22)",
               boxShadow: "0 24px 60px rgba(15,23,42,0.26)",
               transition: "transform 0.3s ease, box-shadow 0.3s ease",
@@ -53,7 +51,7 @@ function Hero() {
                 borderRadius: 4,
                 border: "1px solid rgba(59,130,246,0.18)",
                 p: 4,
-                bgcolor: darkMode ? "#111827" : "#F1F5F9",
+                bgcolor: "background.paper",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -66,7 +64,7 @@ function Hero() {
                   aspectRatio: "1 / 1",
                   borderRadius: 4,
                   bgcolor: "#3B82F6",
-                  color: darkMode ? "#F8FAFC" : "#0F172A",
+                  color: "text.primary",
                   fontSize: { xs: "4rem", md: "5rem" },
                   fontWeight: 800,
                   boxShadow: "0 24px 60px rgba(59,130,246,0.22)",
@@ -93,7 +91,7 @@ function Hero() {
             sx={{
               fontSize: { xs: "2.8rem", md: "3.8rem" },
               fontWeight: 800,
-              color: darkMode ? "#F8FAFC" : "#0F172A",
+              color: "text.primary",
               mb: 1,
             }}
           >
@@ -117,7 +115,7 @@ function Hero() {
           <Typography
             variant="subtitle1"
             sx={{
-              color: darkMode ? "#E2E8F0" : "#475569",
+              color: "text.secondary",
               mb: 3,
               fontWeight: 500,
               letterSpacing: "0.01em",
@@ -149,8 +147,8 @@ function Hero() {
                 minWidth: 180,
                 borderRadius: 3,
                 py: 1.5,
-                backgroundColor: "#3B82F6",
-                color: "#F8FAFC",
+                backgroundColor: "primary.main",
+                color: "common.white",
                 fontWeight: 600,
                 textTransform: "none",
                 transition: "all 0.3s ease",
@@ -177,7 +175,7 @@ function Hero() {
                 borderRadius: 3,
                 py: 1.5,
                 borderColor: "rgba(59,130,246,0.55)",
-                color: darkMode ? "#E2E8F0" : "#475569",
+                color: "text.secondary",
                 fontWeight: 600,
                 textTransform: "none",
                 transition: "all 0.3s ease",

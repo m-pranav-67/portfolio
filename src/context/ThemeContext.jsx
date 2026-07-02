@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { ThemeProvider as MuiThemeProvider, CssBaseline } from "@mui/material";
+import getTheme from "../theme/theme";
 
 const ThemeContext = createContext();
 
@@ -11,22 +13,28 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(() => {
+  const [mode, setMode] = useState(() => {
+    if (typeof window === "undefined") return "dark";
     const savedTheme = localStorage.getItem("theme");
-    return savedTheme === null ? true : savedTheme === "dark";
+    return savedTheme === "light" ? "light" : "dark";
   });
 
   useEffect(() => {
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
+    localStorage.setItem("theme", mode);
+  }, [mode]);
 
   const toggleTheme = () => {
-    setDarkMode(!darkMode);
+    setMode((prevMode) => (prevMode === "dark" ? "light" : "dark"));
   };
 
+  const theme = useMemo(() => getTheme(mode), [mode]);
+
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
-      {children}
+    <ThemeContext.Provider value={{ darkMode: mode === "dark", mode, toggleTheme }}>
+      <MuiThemeProvider theme={theme}>
+        <CssBaseline />
+        {children}
+      </MuiThemeProvider>
     </ThemeContext.Provider>
   );
 };

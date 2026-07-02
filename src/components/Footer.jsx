@@ -11,17 +11,16 @@ import {
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
-import { useTheme } from "../context/ThemeContext";
 
 function Footer() {
-  const { darkMode } = useTheme();
   return (
     <Box
       sx={{
         mt: 10,
         py: 5,
-        backgroundColor: darkMode ? "#0B1120" : "#F8FAFC",
-        borderTop: darkMode ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(0,0,0,0.08)",
+        backgroundColor: "background.default",
+        borderTop: "1px solid",
+              borderColor: "divider",
       }}
     >
       <Container maxWidth="lg">
@@ -33,14 +32,14 @@ function Footer() {
           <Typography
             variant="h5"
             fontWeight="bold"
-            sx={{ color: darkMode ? "#fff" : "#0F172A" }}
+            sx={{ color: "text.primary" }}
           >
             {"<Pranav />"}
           </Typography>
 
           <Typography
             sx={{
-              color: darkMode ? "#94A3B8" : "#64748B",
+              color: "text.secondary",
               maxWidth: "650px",
             }}
           >
@@ -100,7 +99,7 @@ function Footer() {
           <Divider
             sx={{
               width: "100%",
-              borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
+              borderColor: "divider",
             }}
           />
 

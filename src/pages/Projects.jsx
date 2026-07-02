@@ -14,10 +14,8 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import LaunchIcon from "@mui/icons-material/Launch";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { useTheme } from "../context/ThemeContext";
 
 function Projects() {
-  const { darkMode } = useTheme();
   const projects = [
     {
       name: "Smart Wheelchair-Bed Platform",
@@ -73,18 +71,18 @@ function Projects() {
       <Navbar />
       <Box
         sx={{
-          backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+          backgroundColor: "background.default",
           minHeight: "calc(100vh - 80px)",
         }}
       >
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
-        <Box sx={{ textAlign: "center", mb: { xs: 8, md: 12 } }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+        <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
           <Typography
             variant="h2"
             sx={{
               fontSize: { xs: "2rem", md: "2.5rem" },
               fontWeight: 700,
-              color: darkMode ? "#F8FAFC" : "#0F172A",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -94,7 +92,7 @@ function Projects() {
             variant="body1"
             sx={{
               fontSize: { xs: "1rem", md: "1.1rem" },
-              color: darkMode ? "#CBD5E1" : "#475569",
+              color: "text.secondary",
               maxWidth: 700,
               mx: "auto",
             }}
@@ -105,10 +103,10 @@ function Projects() {
         </Box>
 
         {projects.map((project, index) => (
-          <Box key={index} sx={{ mb: { xs: 6, md: 8 } }}>
+          <Box key={index} sx={{ mb: { xs: 5, md: 6 } }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 overflow: "hidden",
                 transition: "all 0.3s ease",
@@ -116,7 +114,7 @@ function Projects() {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <Grid container>
@@ -125,7 +123,7 @@ function Projects() {
                     <Grid
                       size={{ xs: 12, md: 6 }}
                       sx={{
-                        backgroundColor: darkMode ? "#0F172A" : "#F1F5F9",
+                        backgroundColor: "background.default",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -135,7 +133,7 @@ function Projects() {
                       <Typography
                         variant="h6"
                         sx={{
-                          color: "#3B82F6",
+                          color: "primary.main",
                           fontSize: "1.2rem",
                           fontWeight: 500,
                         }}
@@ -150,7 +148,7 @@ function Projects() {
                           sx={{
                             fontSize: { xs: "1.5rem", md: "1.75rem" },
                             fontWeight: 700,
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                             mb: 1,
                           }}
                         >
@@ -161,7 +159,7 @@ function Projects() {
                           sx={{
                             fontSize: { xs: "1rem", md: "1.1rem" },
                             fontWeight: 500,
-                            color: "#3B82F6",
+                            color: "primary.main",
                             mb: 3,
                           }}
                         >
@@ -174,7 +172,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: "#3B82F6",
+                              color: "primary.main",
                               mb: 1,
                             }}
                           >
@@ -184,7 +182,7 @@ function Projects() {
                             variant="body2"
                             sx={{
                               fontSize: "0.9rem",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              color: "text.secondary",
                               lineHeight: 1.6,
                             }}
                           >
@@ -198,7 +196,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: "#3B82F6",
+                              color: "primary.main",
                               mb: 1,
                             }}
                           >
@@ -208,7 +206,7 @@ function Projects() {
                             variant="body2"
                             sx={{
                               fontSize: "0.9rem",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              color: "text.secondary",
                               lineHeight: 1.6,
                             }}
                           >
@@ -222,7 +220,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              color: "text.primary",
                               mb: 2,
                             }}
                           >
@@ -251,7 +249,7 @@ function Projects() {
                                     width: 6,
                                     height: 6,
                                     borderRadius: "50%",
-                                    backgroundColor: "#3B82F6",
+                                    backgroundColor: "primary.main",
                                     mr: 2,
                                     flexShrink: 0,
                                   }}
@@ -260,7 +258,7 @@ function Projects() {
                                   variant="body2"
                                   sx={{
                                     fontSize: "0.85rem",
-                                    color: darkMode ? "#CBD5E1" : "#475569",
+                                    color: "text.secondary",
                                   }}
                                 >
                                   {feature}
@@ -276,7 +274,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              color: "text.primary",
                               mb: 2,
                             }}
                           >
@@ -288,8 +286,8 @@ function Projects() {
                                 key={techIndex}
                                 label={tech}
                                 sx={{
-                                  backgroundColor: "rgba(59, 130, 246, 0.1)",
-                                  color: "#3B82F6",
+                                  backgroundColor: "rgba(15, 23, 42, 0.04)",
+                                  color: "primary.main",
                                   border: "1px solid rgba(59, 130, 246, 0.3)",
                                   fontWeight: 500,
                                   fontSize: "0.8rem",
@@ -306,8 +304,8 @@ function Projects() {
                             href={project.github}
                             target="_blank"
                             sx={{
-                              backgroundColor: "#3B82F6",
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              backgroundColor: "primary.main",
+                              color: "text.primary",
                               fontWeight: 600,
                               py: 1.2,
                               px: 2.5,
@@ -315,9 +313,9 @@ function Projects() {
                               borderRadius: 2,
                               transition: "all 0.3s ease",
                               "&:hover": {
-                                backgroundColor: "#2563EB",
+                                backgroundColor: "primary.dark",
                                 transform: "translateY(-2px)",
-                                boxShadow: "0 8px 20px rgba(59, 130, 246, 0.3)",
+                                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.12)",
                               },
                             }}
                           >
@@ -328,8 +326,8 @@ function Projects() {
                             startIcon={<LaunchIcon />}
                             disabled
                             sx={{
-                              borderColor: "rgba(59, 130, 246, 0.5)",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              borderColor: "rgba(15, 23, 42, 0.2)",
+                              color: "text.secondary",
                               fontWeight: 600,
                               py: 1.2,
                               px: 2.5,
@@ -337,8 +335,8 @@ function Projects() {
                               borderRadius: 2,
                               transition: "all 0.3s ease",
                               "&:hover": {
-                                borderColor: "#3B82F6",
-                                backgroundColor: "rgba(59, 130, 246, 0.05)",
+                                borderColor: "primary.main",
+                                backgroundColor: "rgba(15, 23, 42, 0.04)",
                               },
                             }}
                           >
@@ -357,7 +355,7 @@ function Projects() {
                           sx={{
                             fontSize: { xs: "1.5rem", md: "1.75rem" },
                             fontWeight: 700,
-                            color: darkMode ? "#F8FAFC" : "#0F172A",
+                            color: "text.primary",
                             mb: 1,
                           }}
                         >
@@ -368,7 +366,7 @@ function Projects() {
                           sx={{
                             fontSize: { xs: "1rem", md: "1.1rem" },
                             fontWeight: 500,
-                            color: "#3B82F6",
+                            color: "primary.main",
                             mb: 3,
                           }}
                         >
@@ -381,7 +379,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: "#3B82F6",
+                              color: "primary.main",
                               mb: 1,
                             }}
                           >
@@ -391,7 +389,7 @@ function Projects() {
                             variant="body2"
                             sx={{
                               fontSize: "0.9rem",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              color: "text.secondary",
                               lineHeight: 1.6,
                             }}
                           >
@@ -405,7 +403,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: "#3B82F6",
+                              color: "primary.main",
                               mb: 1,
                             }}
                           >
@@ -415,7 +413,7 @@ function Projects() {
                             variant="body2"
                             sx={{
                               fontSize: "0.9rem",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              color: "text.secondary",
                               lineHeight: 1.6,
                             }}
                           >
@@ -429,7 +427,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              color: "text.primary",
                               mb: 2,
                             }}
                           >
@@ -458,7 +456,7 @@ function Projects() {
                                     width: 6,
                                     height: 6,
                                     borderRadius: "50%",
-                                    backgroundColor: "#3B82F6",
+                                    backgroundColor: "primary.main",
                                     mr: 2,
                                     flexShrink: 0,
                                   }}
@@ -467,7 +465,7 @@ function Projects() {
                                   variant="body2"
                                   sx={{
                                     fontSize: "0.85rem",
-                                    color: darkMode ? "#CBD5E1" : "#475569",
+                                    color: "text.secondary",
                                   }}
                                 >
                                   {feature}
@@ -483,7 +481,7 @@ function Projects() {
                             sx={{
                               fontSize: "0.95rem",
                               fontWeight: 600,
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              color: "text.primary",
                               mb: 2,
                             }}
                           >
@@ -495,8 +493,8 @@ function Projects() {
                                 key={techIndex}
                                 label={tech}
                                 sx={{
-                                  backgroundColor: "rgba(59, 130, 246, 0.1)",
-                                  color: "#3B82F6",
+                                  backgroundColor: "rgba(15, 23, 42, 0.04)",
+                                  color: "primary.main",
                                   border: "1px solid rgba(59, 130, 246, 0.3)",
                                   fontWeight: 500,
                                   fontSize: "0.8rem",
@@ -513,8 +511,8 @@ function Projects() {
                             href={project.github}
                             target="_blank"
                             sx={{
-                              backgroundColor: "#3B82F6",
-                              color: darkMode ? "#F8FAFC" : "#0F172A",
+                              backgroundColor: "primary.main",
+                              color: "text.primary",
                               fontWeight: 600,
                               py: 1.2,
                               px: 2.5,
@@ -522,9 +520,9 @@ function Projects() {
                               borderRadius: 2,
                               transition: "all 0.3s ease",
                               "&:hover": {
-                                backgroundColor: "#2563EB",
+                                backgroundColor: "primary.dark",
                                 transform: "translateY(-2px)",
-                                boxShadow: "0 8px 20px rgba(59, 130, 246, 0.3)",
+                                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.12)",
                               },
                             }}
                           >
@@ -535,8 +533,8 @@ function Projects() {
                             startIcon={<LaunchIcon />}
                             disabled
                             sx={{
-                              borderColor: "rgba(59, 130, 246, 0.5)",
-                              color: darkMode ? "#94A3B8" : "#64748B",
+                              borderColor: "rgba(15, 23, 42, 0.2)",
+                              color: "text.secondary",
                               fontWeight: 600,
                               py: 1.2,
                               px: 2.5,
@@ -544,8 +542,8 @@ function Projects() {
                               borderRadius: 2,
                               transition: "all 0.3s ease",
                               "&:hover": {
-                                borderColor: "#3B82F6",
-                                backgroundColor: "rgba(59, 130, 246, 0.05)",
+                                borderColor: "primary.main",
+                                backgroundColor: "rgba(15, 23, 42, 0.04)",
                               },
                             }}
                           >
@@ -557,7 +555,7 @@ function Projects() {
                     <Grid
                       size={{ xs: 12, md: 6 }}
                       sx={{
-                        backgroundColor: darkMode ? "#0F172A" : "#F1F5F9",
+                        backgroundColor: "background.default",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -567,7 +565,7 @@ function Projects() {
                       <Typography
                         variant="h6"
                         sx={{
-                          color: "#3B82F6",
+                          color: "primary.main",
                           fontSize: "1.2rem",
                           fontWeight: 500,
                         }}

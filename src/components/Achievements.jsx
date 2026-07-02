@@ -4,10 +4,8 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import LightbulbIcon from "@mui/icons-material/Lightbulb";
 import SchoolIcon from "@mui/icons-material/School";
-import { useTheme } from "../context/ThemeContext";
 
 const Achievements = () => {
-  const { darkMode } = useTheme();
   const achievements = [
     {
       icon: <EmojiEventsIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
@@ -26,9 +24,9 @@ const Achievements = () => {
       title: "Innovation",
       subtitle: "Hardware & Software Hackathons",
       description: "Research Projects",
-    },
-    {
-      icon: <SchoolIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
+
+         },
+    { icon: <SchoolIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
       title: "Continuous Learning",
       subtitle: "Linux, DevOps, Cloud",
       description: "German Language",
@@ -38,8 +36,8 @@ const Achievements = () => {
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
-        backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+        py: { xs: 6, md: 9 },
+        backgroundColor: "background.default",
       }}
     >
       <Container maxWidth="lg">
@@ -49,7 +47,7 @@ const Achievements = () => {
             sx={{
               fontSize: { xs: "2rem", md: "2.5rem" },
               fontWeight: 700,
-              color: darkMode ? "#F8FAFC" : "#0F172A",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -59,7 +57,7 @@ const Achievements = () => {
             variant="body1"
             sx={{
               fontSize: { xs: "1rem", md: "1.1rem" },
-              color: darkMode ? "#CBD5E1" : "#475569",
+              color: "text.secondary",
               maxWidth: 600,
               mx: "auto",
             }}
@@ -81,7 +79,7 @@ const Achievements = () => {
               <Card
                 sx={{
                   height: "100%",
-                  backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                  backgroundColor: "background.paper",
                   borderRadius: 3,
                   transition: "all 0.3s ease",
                   "&:hover": {
@@ -107,7 +105,7 @@ const Achievements = () => {
                     sx={{
                       fontSize: { xs: "1.1rem", md: "1.25rem" },
                       fontWeight: 600,
-                      color: darkMode ? "#F8FAFC" : "#0F172A",
+                      color: "text.primary",
                       mb: 1,
                     }}
                   >
@@ -128,7 +126,7 @@ const Achievements = () => {
                     variant="body2"
                     sx={{
                       fontSize: { xs: "0.85rem", md: "0.9rem" },
-                      color: darkMode ? "#CBD5E1" : "#475569",
+                      color: "text.secondary",
                     }}
                   >
                     {achievement.description}

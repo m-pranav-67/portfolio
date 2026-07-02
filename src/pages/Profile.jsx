@@ -14,10 +14,8 @@ import {
 import DownloadIcon from "@mui/icons-material/Download";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { useTheme } from "../context/ThemeContext";
 
 function Profile() {
-  const { darkMode } = useTheme();
   const technicalSkills = {
     languages: ["Python", "Java", "JavaScript", "C"],
     frontend: ["React", "HTML", "CSS", "Material UI"],
@@ -31,18 +29,18 @@ function Profile() {
       <Navbar />
       <Box
         sx={{
-          backgroundColor: darkMode ? "#0F172A" : "#FFFFFF",
+          backgroundColor: "background.default",
           minHeight: "calc(100vh - 80px)",
         }}
       >
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
-        <Box sx={{ textAlign: "center", mb: { xs: 8, md: 12 } }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
+        <Box sx={{ textAlign: "center", mb: { xs: 6, md: 9 } }}>
           <Typography
             variant="h2"
             sx={{
               fontSize: { xs: "2rem", md: "2.5rem" },
               fontWeight: 700,
-              color: darkMode ? "#F8FAFC" : "#0F172A",
+              color: "text.primary",
               mb: 2,
             }}
           >
@@ -52,7 +50,7 @@ function Profile() {
             variant="body1"
             sx={{
               fontSize: { xs: "1rem", md: "1.1rem" },
-              color: darkMode ? "#CBD5E1" : "#475569",
+              color: "text.secondary",
               maxWidth: 700,
               mx: "auto",
             }}
@@ -66,14 +64,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -82,7 +80,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -92,7 +90,7 @@ function Profile() {
                   variant="body1"
                   sx={{
                     fontSize: { xs: "0.95rem", md: "1rem" },
-                    color: darkMode ? "#CBD5E1" : "#475569",
+                    color: "text.secondary",
                     lineHeight: 1.8,
                   }}
                 >
@@ -109,14 +107,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -125,7 +123,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -147,7 +145,7 @@ function Profile() {
                     variant="body1"
                     sx={{
                       fontSize: { xs: "0.95rem", md: "1rem" },
-                      color: darkMode ? "#CBD5E1" : "#475569",
+                      color: "text.secondary",
                     }}
                   >
                     Sri Eshwar College of Engineering
@@ -160,14 +158,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -176,7 +174,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -341,14 +339,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -357,7 +355,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -368,9 +366,9 @@ function Profile() {
                     <Box
                       sx={{
                         p: 2,
-                        backgroundColor: "rgba(59, 130, 246, 0.05)",
+                        backgroundColor: "rgba(15, 23, 42, 0.04)",
                         borderRadius: 2,
-                        border: "1px solid rgba(59, 130, 246, 0.1)",
+                        border: "1px solid rgba(15, 23, 42, 0.12)",
                       }}
                     >
                       <Typography
@@ -388,7 +386,7 @@ function Profile() {
                         variant="body2"
                         sx={{
                           fontSize: "0.9rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                         }}
                       >
                         SNS International MUN
@@ -399,9 +397,9 @@ function Profile() {
                     <Box
                       sx={{
                         p: 2,
-                        backgroundColor: "rgba(59, 130, 246, 0.05)",
+                        backgroundColor: "rgba(15, 23, 42, 0.04)",
                         borderRadius: 2,
-                        border: "1px solid rgba(59, 130, 246, 0.1)",
+                        border: "1px solid rgba(15, 23, 42, 0.12)",
                       }}
                     >
                       <Typography
@@ -419,7 +417,7 @@ function Profile() {
                         variant="body2"
                         sx={{
                           fontSize: "0.9rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                         }}
                       >
                         NPTEL Python - Score 94%
@@ -434,14 +432,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -450,7 +448,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -482,14 +480,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -498,7 +496,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -530,14 +528,14 @@ function Profile() {
           <Grid size={{ xs: 12 }}>
             <Card
               sx={{
-                backgroundColor: darkMode ? "#1E293B" : "#FFFFFF",
+                backgroundColor: "background.paper",
                 borderRadius: 3,
                 transition: "all 0.3s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
                   boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                 },
-                border: "1px solid rgba(59, 130, 246, 0.1)",
+                border: "1px solid rgba(15, 23, 42, 0.12)",
               }}
             >
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -546,7 +544,7 @@ function Profile() {
                   sx={{
                     fontSize: { xs: "1.5rem", md: "1.75rem" },
                     fontWeight: 700,
-                    color: darkMode ? "#F8FAFC" : "#0F172A",
+                    color: "text.primary",
                     mb: 3,
                   }}
                 >
@@ -557,9 +555,9 @@ function Profile() {
                     <Box
                       sx={{
                         p: 2,
-                        backgroundColor: "rgba(59, 130, 246, 0.05)",
+                        backgroundColor: "rgba(15, 23, 42, 0.04)",
                         borderRadius: 2,
-                        border: "1px solid rgba(59, 130, 246, 0.1)",
+                        border: "1px solid rgba(15, 23, 42, 0.12)",
                       }}
                     >
                       <Typography
@@ -577,7 +575,7 @@ function Profile() {
                         variant="body2"
                         sx={{
                           fontSize: "0.9rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                           lineHeight: 1.6,
                         }}
                       >
@@ -590,9 +588,9 @@ function Profile() {
                     <Box
                       sx={{
                         p: 2,
-                        backgroundColor: "rgba(59, 130, 246, 0.05)",
+                        backgroundColor: "rgba(15, 23, 42, 0.04)",
                         borderRadius: 2,
-                        border: "1px solid rgba(59, 130, 246, 0.1)",
+                        border: "1px solid rgba(15, 23, 42, 0.12)",
                       }}
                     >
                       <Typography
@@ -610,7 +608,7 @@ function Profile() {
                         variant="body2"
                         sx={{
                           fontSize: "0.9rem",
-                          color: darkMode ? "#CBD5E1" : "#475569",
+                          color: "text.secondary",
                           lineHeight: 1.6,
                         }}
                       >
@@ -629,6 +627,8 @@ function Profile() {
           <Button
             variant="outlined"
             startIcon={<DownloadIcon />}
+            href="/resume/Pranav_resume.pdf"
+            download="Pranav_resume.pdf"  
             size="large"
             sx={{
               borderColor: "#3B82F6",
@@ -642,7 +642,7 @@ function Profile() {
               transition: "all 0.3s ease",
               "&:hover": {
                 borderColor: "#2563EB",
-                backgroundColor: "rgba(59, 130, 246, 0.05)",
+                backgroundColor: "rgba(15, 23, 42, 0.04)",
                 transform: "translateY(-2px)",
                 boxShadow: "0 8px 20px rgba(59, 130, 246, 0.2)",
               },
