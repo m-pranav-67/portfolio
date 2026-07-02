@@ -167,7 +167,7 @@ function Hero() {
               size="large"
               startIcon={<DescriptionIcon />}
               component="a"
-              href="/resume.pdf"
+              href="/resume/Pranav_resume.pdf"
               target="_blank"
               rel="noopener"
               sx={{
@@ -187,7 +187,7 @@ function Hero() {
                 },
               }}
             >
-               Resume
+               View Resume
             </Button>
           </Stack>
         </Grid>
