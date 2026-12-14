@@ -78,10 +78,11 @@ const Contact = () => {
         message: "Message sent successfully!",
         severity: "success",
       });
-    } catch {
+    } catch (err) {
+      console.error("EmailJS error:", err);
       setSnackbar({
         open: true,
-        message: "Failed to send message. Please try again.",
+        message: err?.text || "Failed to send message. Please try again.",
         severity: "error",
       });
     } finally {
