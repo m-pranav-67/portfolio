@@ -9,7 +9,6 @@ import {
   Button,
   Grid,
   Stack,
-  IconButton,
   Link,
 } from "@mui/material";
 import EmailIcon from "@mui/icons-material/Email";
@@ -79,7 +78,7 @@ const Contact = () => {
         message: "Message sent successfully!",
         severity: "success",
       });
-    } catch (error) {
+    } catch {
       setSnackbar({
         open: true,
         message: "Failed to send message. Please try again.",

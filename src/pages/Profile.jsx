@@ -12,18 +12,31 @@ import {
   Divider,
 } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import {
+  personalInfo,
+  education,
+  traineeships,
+  skillCategories,
+  certifications,
+  achievements,
+  codingProfiles,
+} from "../data/resumeData";
+
+const cardSx = {
+  backgroundColor: "background.paper",
+  borderRadius: 3,
+  transition: "all 0.3s ease",
+  "&:hover": {
+    transform: "translateY(-4px)",
+    boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
+  },
+  border: "1px solid rgba(59, 130, 246, 0.16)",
+};
 
 function Profile() {
-  const technicalSkills = {
-    languages: ["Python", "Java", "JavaScript", "C"],
-    frontend: ["React", "HTML", "CSS", "Material UI"],
-    backend: ["Node.js", "Express.js", "Django"],
-    database: ["MongoDB", "MySQL"],
-    tools: ["Git", "GitHub", "Linux", "Docker", "VS Code"],
-  };
-
   return (
     <Box>
       <Navbar />
@@ -34,624 +47,254 @@ function Profile() {
         }}
       >
         <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
-        <Box sx={{ textAlign: "center", mb: { xs: 6, md: 9 } }}>
-          <Typography
-            variant="h2"
-            sx={{
-              fontSize: { xs: "2rem", md: "2.5rem" },
-              fontWeight: 700,
-              color: "text.primary",
-              mb: 2,
-            }}
-          >
-            Resume
-          </Typography>
-          <Typography
-            variant="body1"
-            sx={{
-              fontSize: { xs: "1rem", md: "1.1rem" },
-              color: "text.secondary",
-              maxWidth: 700,
-              mx: "auto",
-            }}
-          >
-            A summary of my education, technical skills, achievements and career
-            aspirations.
-          </Typography>
-        </Box>
-
-        <Grid container spacing={4}>
-          <Grid size={{ xs: 12 }}>
-            <Card
+          <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
+            <Typography
+              variant="h2"
               sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
+                fontSize: { xs: "2rem", md: "2.5rem" },
+                fontWeight: 700,
+                color: "text.primary",
+                mb: 2,
               }}
             >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Career Objective
-                </Typography>
-                <Typography
-                  variant="body1"
-                  sx={{
-                    fontSize: { xs: "0.95rem", md: "1rem" },
-                    color: "text.secondary",
-                    lineHeight: 1.8,
-                  }}
-                >
-                  I am a Computer Science and Business Systems student passionate
-                  about DevOps, Linux, cloud technologies and software engineering.
-                  I enjoy building practical solutions, learning modern technologies
-                  and solving real-world problems through projects and continuous
-                  learning.
-                </Typography>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12 }}>
-            <Card
+              Resume
+            </Typography>
+            <Typography
+              variant="body1"
               sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
+                fontSize: { xs: "1rem", md: "1.1rem" },
+                color: "text.secondary",
+                maxWidth: 700,
+                mx: "auto",
+                mb: 3,
               }}
             >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Education
-                </Typography>
-                <Box>
-                  <Typography
-                    variant="h6"
-                    sx={{
-                      fontSize: { xs: "1.1rem", md: "1.25rem" },
-                      fontWeight: 600,
-                      color: "#3B82F6",
-                      mb: 1,
-                    }}
-                  >
-                    B.Tech Computer Science and Business Systems
+              A complete overview of my education, traineeships, technical skills, certifications, and achievements.
+            </Typography>
+            <Button
+              variant="contained"
+              size="large"
+              startIcon={<DownloadIcon />}
+              component="a"
+              href={personalInfo.resumePath}
+              download="Pranav_M_Resume.pdf"
+              sx={{
+                borderRadius: 3,
+                px: 3.5,
+                py: 1.25,
+                fontWeight: 600,
+              }}
+            >
+              Download Resume (PDF)
+            </Button>
+          </Box>
+
+          <Grid container spacing={4}>
+            {/* Summary */}
+            <Grid size={{ xs: 12 }}>
+              <Card sx={cardSx}>
+                <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                  <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 2 }}>
+                    Professional Summary
                   </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      fontSize: { xs: "0.95rem", md: "1rem" },
-                      color: "text.secondary",
-                    }}
-                  >
-                    Sri Eshwar College of Engineering
+                  <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.8 }}>
+                    {personalInfo.summary}
                   </Typography>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
 
-          <Grid size={{ xs: 12 }}>
-            <Card
-              sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Technical Skills
-                </Typography>
-                <Grid container spacing={3}>
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Box sx={{ mb: 2 }}>
-                      <Typography
-                        variant="subtitle1"
+            {/* Education */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Card sx={{ ...cardSx, height: "100%" }}>
+                <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                  <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 3 }}>
+                    Education
+                  </Typography>
+                  <Stack spacing={2.5} divider={<Divider sx={{ borderColor: "divider" }} />}>
+                    {education.map((edu) => (
+                      <Box key={edu.degree}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "primary.main" }}>
+                          {edu.degree}
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: "text.primary", fontWeight: 500 }}>
+                          {edu.institution}
+                        </Typography>
+                        <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5 }}>
+                          {edu.score} • {edu.period}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            {/* Traineeships */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Card sx={{ ...cardSx, height: "100%" }}>
+                <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                  <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 3 }}>
+                    Traineeships
+                  </Typography>
+                  <Stack spacing={2.5} divider={<Divider sx={{ borderColor: "divider" }} />}>
+                    {traineeships.map((item) => (
+                      <Box key={item.role}>
+                        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.5 }}>
+                          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "primary.main" }}>
+                            {item.organization} — {item.role}
+                          </Typography>
+                          <Chip label={item.year} size="small" />
+                        </Stack>
+                        <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.7 }}>
+                          {item.description}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            {/* Technical Skills */}
+            <Grid size={{ xs: 12 }}>
+              <Card sx={cardSx}>
+                <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                  <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 3 }}>
+                    Technical Skills
+                  </Typography>
+                  <Grid container spacing={3}>
+                    {skillCategories.map((category) => (
+                      <Grid key={category.title} size={{ xs: 12, sm: 6, md: 4 }}>
+                        <Typography variant="subtitle2" sx={{ color: "primary.main", fontWeight: 700, mb: 1.25 }}>
+                          {category.title}
+                        </Typography>
+                        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
+                          {category.chips.map((skill) => (
+                            <Chip
+                              key={skill}
+                              label={skill}
+                              size="small"
+                              sx={{
+                                bgcolor: "rgba(59,130,246,0.1)",
+                                border: "1px solid rgba(59,130,246,0.22)",
+                              }}
+                            />
+                          ))}
+                        </Box>
+                      </Grid>
+                    ))}
+                  </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            {/* Certifications */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Card sx={{ ...cardSx, height: "100%" }}>
+                <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                  <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 3 }}>
+                    Certifications
+                  </Typography>
+                  <Stack spacing={1.5}>
+                    {certifications.map((cert) => (
+                      <Stack
+                        key={`${cert.title}-${cert.issuer}`}
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
                         sx={{
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
+                          p: 1.5,
+                          borderRadius: 2,
+                          bgcolor: "rgba(59,130,246,0.06)",
+                          border: "1px solid rgba(59,130,246,0.12)",
                         }}
                       >
-                        Languages
-                      </Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                        {technicalSkills.languages.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            sx={{
-                              backgroundColor: "rgba(59, 130, 246, 0.1)",
-                              color: "#3B82F6",
-                              border: "1px solid rgba(59, 130, 246, 0.3)",
-                              fontWeight: 500,
-                              fontSize: "0.85rem",
-                            }}
-                          />
-                        ))}
+                        <Box>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                            {cert.title}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {cert.issuer}
+                          </Typography>
+                        </Box>
+                        <Chip label={cert.year} size="small" />
                       </Stack>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Box sx={{ mb: 2 }}>
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Frontend
-                      </Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                        {technicalSkills.frontend.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            sx={{
-                              backgroundColor: "rgba(59, 130, 246, 0.1)",
-                              color: "#3B82F6",
-                              border: "1px solid rgba(59, 130, 246, 0.3)",
-                              fontWeight: 500,
-                              fontSize: "0.85rem",
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Box sx={{ mb: 2 }}>
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Backend
-                      </Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                        {technicalSkills.backend.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            sx={{
-                              backgroundColor: "rgba(59, 130, 246, 0.1)",
-                              color: "#3B82F6",
-                              border: "1px solid rgba(59, 130, 246, 0.3)",
-                              fontWeight: 500,
-                              fontSize: "0.85rem",
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Box sx={{ mb: 2 }}>
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Database
-                      </Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                        {technicalSkills.database.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            sx={{
-                              backgroundColor: "rgba(59, 130, 246, 0.1)",
-                              color: "#3B82F6",
-                              border: "1px solid rgba(59, 130, 246, 0.3)",
-                              fontWeight: 500,
-                              fontSize: "0.85rem",
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-                    <Box sx={{ mb: 2 }}>
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontSize: "1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Tools
-                      </Typography>
-                      <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                        {technicalSkills.tools.map((skill, index) => (
-                          <Chip
-                            key={index}
-                            label={skill}
-                            sx={{
-                              backgroundColor: "rgba(59, 130, 246, 0.1)",
-                              color: "#3B82F6",
-                              border: "1px solid rgba(59, 130, 246, 0.3)",
-                              fontWeight: 500,
-                              fontSize: "0.85rem",
-                            }}
-                          />
-                        ))}
-                      </Stack>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </CardContent>
-            </Card>
-          </Grid>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
 
-          <Grid size={{ xs: 12 }}>
-            <Card
-              sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Achievements
-                </Typography>
-                <Grid container spacing={3}>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        backgroundColor: "rgba(15, 23, 42, 0.04)",
-                        borderRadius: 2,
-                        border: "1px solid rgba(15, 23, 42, 0.12)",
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontSize: "1.1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 1,
-                        }}
-                      >
-                        Special Mention
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: "0.9rem",
-                          color: "text.secondary",
-                        }}
-                      >
-                        SNS International MUN
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        backgroundColor: "rgba(15, 23, 42, 0.04)",
-                        borderRadius: 2,
-                        border: "1px solid rgba(15, 23, 42, 0.12)",
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontSize: "1.1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 1,
-                        }}
-                      >
-                        Elite Gold
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: "0.9rem",
-                          color: "text.secondary",
-                        }}
-                      >
-                        NPTEL Python - Score 94%
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </CardContent>
-            </Card>
-          </Grid>
+            {/* Achievements & Coding Profiles */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Stack spacing={4} sx={{ height: "100%" }}>
+                <Card sx={cardSx}>
+                  <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                    <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 2.5 }}>
+                      Achievements
+                    </Typography>
+                    <Stack spacing={1.75}>
+                      {achievements.map((ach) => (
+                        <Box key={ach.title}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "primary.main" }}>
+                            {ach.title} — {ach.event} ({ach.year})
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {ach.description}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </Stack>
+                  </CardContent>
+                </Card>
 
-          <Grid size={{ xs: 12 }}>
-            <Card
-              sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Areas of Interest
-                </Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap" gap={1.5}>
-                  {["DevOps", "Linux", "Cloud Computing", "Automation", "Web Development"].map(
-                    (interest, index) => (
-                      <Chip
-                        key={index}
-                        label={interest}
-                        sx={{
-                          backgroundColor: "rgba(59, 130, 246, 0.1)",
-                          color: "#3B82F6",
-                          border: "1px solid rgba(59, 130, 246, 0.3)",
-                          fontWeight: 600,
-                          fontSize: "0.9rem",
-                          py: 1,
-                          px: 1.5,
-                        }}
-                      />
-                    )
-                  )}
-                </Stack>
-              </CardContent>
-            </Card>
+                <Card sx={cardSx}>
+                  <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                    <Typography variant="h4" sx={{ fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 700, mb: 2.5 }}>
+                      Coding Profiles
+                    </Typography>
+                    <Stack spacing={1.5}>
+                      {codingProfiles.map((profile) => (
+                        <Stack
+                          key={profile.platform}
+                          direction="row"
+                          justifyContent="space-between"
+                          alignItems="center"
+                          sx={{
+                            p: 1.5,
+                            borderRadius: 2,
+                            bgcolor: "rgba(59,130,246,0.06)",
+                            border: "1px solid rgba(59,130,246,0.12)",
+                          }}
+                        >
+                          <Box>
+                            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                              {profile.platform}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {profile.stats}
+                            </Typography>
+                          </Box>
+                          <Button
+                            size="small"
+                            endIcon={<OpenInNewIcon fontSize="small" />}
+                            component="a"
+                            href={profile.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Profile
+                          </Button>
+                        </Stack>
+                      ))}
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Stack>
+            </Grid>
           </Grid>
-
-          <Grid size={{ xs: 12 }}>
-            <Card
-              sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Languages
-                </Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap" gap={1.5}>
-                  {["English", "Tamil", "German (A1 Learning)"].map(
-                    (language, index) => (
-                      <Chip
-                        key={index}
-                        label={language}
-                        sx={{
-                          backgroundColor: "rgba(59, 130, 246, 0.1)",
-                          color: "#3B82F6",
-                          border: "1px solid rgba(59, 130, 246, 0.3)",
-                          fontWeight: 600,
-                          fontSize: "0.9rem",
-                          py: 1,
-                          px: 1.5,
-                        }}
-                      />
-                    )
-                  )}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12 }}>
-            <Card
-              sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontSize: { xs: "1.5rem", md: "1.75rem" },
-                    fontWeight: 700,
-                    color: "text.primary",
-                    mb: 3,
-                  }}
-                >
-                  Career Goals
-                </Typography>
-                <Grid container spacing={3}>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        backgroundColor: "rgba(15, 23, 42, 0.04)",
-                        borderRadius: 2,
-                        border: "1px solid rgba(15, 23, 42, 0.12)",
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontSize: "1.1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Short-Term Goal
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: "0.9rem",
-                          color: "text.secondary",
-                          lineHeight: 1.6,
-                        }}
-                      >
-                        Master DevOps, Linux, Cloud and Automation through
-                        real-world projects.
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Box
-                      sx={{
-                        p: 2,
-                        backgroundColor: "rgba(15, 23, 42, 0.04)",
-                        borderRadius: 2,
-                        border: "1px solid rgba(15, 23, 42, 0.12)",
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontSize: "1.1rem",
-                          fontWeight: 600,
-                          color: "#3B82F6",
-                          mb: 2,
-                        }}
-                      >
-                        Long-Term Goal
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          fontSize: "0.9rem",
-                          color: "text.secondary",
-                          lineHeight: 1.6,
-                        }}
-                      >
-                        Become a DevOps Engineer contributing to impactful global
-                        engineering teams.
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
-
-        <Box sx={{ textAlign: "center", mt: { xs: 8, md: 10 } }}>
-          <Button
-            variant="outlined"
-            startIcon={<DownloadIcon />}
-            href="/resume/Pranav_resume.pdf"
-            download="Pranav_resume.pdf"  
-            size="large"
-            sx={{
-              borderColor: "#3B82F6",
-              color: "#3B82F6",
-              fontWeight: 600,
-              py: 2,
-              px: 4,
-              textTransform: "none",
-              borderRadius: 2,
-              fontSize: "1rem",
-              transition: "all 0.3s ease",
-              "&:hover": {
-                borderColor: "#2563EB",
-                backgroundColor: "rgba(15, 23, 42, 0.04)",
-                transform: "translateY(-2px)",
-                boxShadow: "0 8px 20px rgba(59, 130, 246, 0.2)",
-              },
-            }}
-          >
-            Download Resume
-          </Button>
-        </Box>
-      </Container>
+        </Container>
       </Box>
       <Footer />
     </Box>

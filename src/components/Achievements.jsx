@@ -1,38 +1,19 @@
 import React from "react";
-import { Box, Container, Typography, Card, CardContent, Grid } from "@mui/material";
+import { Box, Container, Typography, Card, CardContent, Grid, Chip } from "@mui/material";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import LightbulbIcon from "@mui/icons-material/Lightbulb";
-import SchoolIcon from "@mui/icons-material/School";
+import MilitaryTechIcon from "@mui/icons-material/MilitaryTech";
+import { achievements } from "../data/resumeData";
+
+const icons = [
+  <EmojiEventsIcon key="trophy" sx={{ fontSize: 40, color: "#3B82F6" }} />,
+  <MilitaryTechIcon key="medal" sx={{ fontSize: 40, color: "#3B82F6" }} />,
+  <LightbulbIcon key="idea" sx={{ fontSize: 40, color: "#3B82F6" }} />,
+  <WorkspacePremiumIcon key="award" sx={{ fontSize: 40, color: "#3B82F6" }} />,
+];
 
 const Achievements = () => {
-  const achievements = [
-    {
-      icon: <EmojiEventsIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
-      title: "Special Mention",
-      subtitle: "SNS International MUN",
-      description: "UNHRC Committee",
-    },
-    {
-      icon: <WorkspacePremiumIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
-      title: "Elite Gold",
-      subtitle: "NPTEL Python",
-      description: "Score: 94%",
-    },
-    {
-      icon: <LightbulbIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
-      title: "Innovation",
-      subtitle: "Hardware & Software Hackathons",
-      description: "Research Projects",
-
-         },
-    { icon: <SchoolIcon sx={{ fontSize: 40, color: "#3B82F6" }} />,
-      title: "Continuous Learning",
-      subtitle: "Linux, DevOps, Cloud",
-      description: "German Language",
-    },
-  ];
-
   return (
     <Box
       sx={{
@@ -62,14 +43,14 @@ const Achievements = () => {
               mx: "auto",
             }}
           >
-            Important milestones throughout my academic and technical journey.
+            Recognitions from hackathons and Model United Nations conferences.
           </Typography>
         </Box>
 
         <Grid container spacing={3}>
           {achievements.map((achievement, index) => (
             <Grid
-              key={index}
+              key={achievement.title}
               size={{
                 xs: 12,
                 sm: 6,
@@ -86,7 +67,7 @@ const Achievements = () => {
                     transform: "translateY(-6px)",
                     boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
                   },
-                  border: "1px solid rgba(59, 130, 246, 0.1)",
+                  border: "1px solid rgba(59, 130, 246, 0.15)",
                 }}
               >
                 <CardContent
@@ -99,33 +80,42 @@ const Achievements = () => {
                     height: "100%",
                   }}
                 >
-                  <Box sx={{ mb: 2 }}>{achievement.icon}</Box>
+                  <Box sx={{ mb: 2 }}>{icons[index % icons.length]}</Box>
+                  <Chip
+                    label={achievement.year}
+                    size="small"
+                    sx={{
+                      mb: 1.5,
+                      bgcolor: "rgba(59,130,246,0.12)",
+                      color: "primary.main",
+                      fontWeight: 600,
+                    }}
+                  />
                   <Typography
                     variant="h6"
                     sx={{
-                      fontSize: { xs: "1.1rem", md: "1.25rem" },
-                      fontWeight: 600,
+                      fontSize: { xs: "1.05rem", md: "1.15rem" },
+                      fontWeight: 700,
                       color: "text.primary",
-                      mb: 1,
+                      mb: 0.75,
                     }}
                   >
                     {achievement.title}
                   </Typography>
                   <Typography
-                    variant="subtitle1"
+                    variant="subtitle2"
                     sx={{
-                      fontSize: { xs: "0.9rem", md: "1rem" },
-                      fontWeight: 500,
-                      color: "#3B82F6",
+                      fontWeight: 600,
+                      color: "primary.main",
                       mb: 1,
                     }}
                   >
-                    {achievement.subtitle}
+                    {achievement.event}
                   </Typography>
                   <Typography
                     variant="body2"
                     sx={{
-                      fontSize: { xs: "0.85rem", md: "0.9rem" },
+                      fontSize: "0.875rem",
                       color: "text.secondary",
                     }}
                   >

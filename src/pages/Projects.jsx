@@ -9,63 +9,111 @@ import {
   Button,
   Grid,
   Stack,
+  Divider,
 } from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LaunchIcon from "@mui/icons-material/Launch";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-function Projects() {
-  const projects = [
-    {
-      name: "Smart Wheelchair-Bed Platform",
-      tagline: "Reimagining Patient Transportation",
-      problem:
-        "Patient transfers between wheelchairs, hospital beds, ambulances and scan beds require multiple manual movements.",
-      solution:
-        "A modular docking platform allowing seamless transfer using a unified mobility system.",
-      features: [
-        "Modular docking system",
-        "Seamless patient transfer",
-        "Unified mobility platform",
-        "Healthcare optimized",
-      ],
-      technologies: ["Blender", "Mechanical Design", "Healthcare", "Innovation"],
-      github: "https://github.com/m-pranav-67",
-    },
-    {
-      name: "Driver Drowsiness Detection System",
-      tagline: "AI Powered Road Safety",
-      problem: "Drivers often experience fatigue leading to accidents.",
-      solution:
-        "Detect eye closure using facial landmark detection and alert the driver in real time.",
-      features: [
-        "Real-time detection",
-        "Facial landmark analysis",
-        "Instant driver alerts",
-        "Accident prevention",
-      ],
-      technologies: ["Python", "Django", "OpenCV", "MongoDB"],
-      github: "https://github.com/m-pranav-67",
-    },
-    {
-      name: "Freelancer Collaboration Platform",
-      tagline: "Real-Time Project Collaboration",
-      problem:
-        "Managing freelance teams across different projects is difficult.",
-      solution:
-        "A MERN platform supporting authentication, project management and real-time messaging.",
-      features: [
-        "User authentication",
-        "Project management",
-        "Real-time messaging",
-        "Team collaboration",
-      ],
-      technologies: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
-      github: "https://github.com/m-pranav-67",
-    },
-  ];
+const topProjects = [
+  {
+    name: "AstraQ",
+    category: "Cybersecurity & Quantum",
+    tagline: "Enterprise Post-Quantum Cryptography (PQC) Migration Platform",
+    description:
+      "An engineering-grade framework and dashboard that assesses quantum readiness through enterprise YAML/TLS discovery, dependency graph analysis, ML-KEM/ML-DSA benchmarking, 4-qubit quantum threat simulation, and migration planning.",
+    features: [
+      "YAML & active SSL/TLS socket asset discovery",
+      "Directed communication dependency graph & cycle detection",
+      "ML-KEM / ML-DSA cryptographic benchmarking (CPU & memory)",
+      "Migration sequencing & executive audit reporting",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "React.js",
+      "Material UI",
+      "PostgreSQL",
+      "NetworkX",
+      "liboqs",
+    ],
+    github: "https://github.com/m-pranav-67/AstraQ",
+    demo: "https://astra-q-enterprise-pqc-migration-en.vercel.app",
+  },
+  {
+    name: "campus_marketplace",
+    category: "Java Full-Stack & SQL",
+    tagline: "Peer-to-Peer College Marketplace with Java Servlets & MySQL",
+    description:
+      "A full-stack web marketplace built for college students to buy and sell pre-owned textbooks and lab equipment, featuring a Java Servlets backend, JDBC MySQL persistence, and jBCrypt authentication.",
+    features: [
+      "Java Servlets (Java 17/21) RESTful request handling",
+      "JDBC connectivity with MySQL & PreparedStatements",
+      "Secure password hashing using jBCrypt",
+      "Apache Maven build & embedded Tomcat server",
+    ],
+    technologies: [
+      "Java",
+      "Servlets",
+      "JDBC",
+      "MySQL",
+      "jBCrypt",
+      "Maven",
+      "Tomcat",
+      "JavaScript",
+    ],
+    github: "https://github.com/m-pranav-67/campus_marketplace",
+  },
+  {
+    name: "Driver-Drowsiness-Detection-System",
+    category: "Computer Vision & ML",
+    tagline: "Real-Time Driver Fatigue Monitoring & Safety Alert System",
+    description:
+      "A real-time computer vision system that continuously monitors eye blink patterns and eye closure duration using facial landmark detection to identify driver drowsiness and trigger safety alerts.",
+    features: [
+      "Real-time facial landmark & eye-aspect-ratio tracking",
+      "Automated drowsiness detection & warning alerts",
+      "Django web interface for monitoring",
+      "MongoDB data persistence",
+    ],
+    technologies: [
+      "Python",
+      "Django",
+      "OpenCV",
+      "Dlib",
+      "NumPy",
+      "SciPy",
+      "MongoDB",
+    ],
+    github: "https://github.com/m-pranav-67/Driver-Drowsiness-Detection-System",
+  },
+  {
+    name: "Student-Management",
+    category: "Full-Stack & DevOps",
+    tagline: "Containerized Student Management Web Application",
+    description:
+      "A full-stack student management web application built with modern JavaScript, featuring structured student record workflows, responsive UI, and Docker containerization for consistent deployment.",
+    features: [
+      "Responsive JavaScript frontend & record management",
+      "Containerized environment with Dockerfile",
+      "Production deployment on Vercel",
+      "Clean, modular component architecture",
+    ],
+    technologies: [
+      "JavaScript",
+      "React",
+      "Docker",
+      "HTML5",
+      "CSS3",
+    ],
+    github: "https://github.com/m-pranav-67/Student-Management",
+    demo: "https://student-management-eight-ruby.vercel.app",
+  },
+];
 
+function Projects() {
   return (
     <Box>
       <Navbar />
@@ -76,510 +124,205 @@ function Projects() {
         }}
       >
         <Container maxWidth="lg" sx={{ py: { xs: 6, md: 9 } }}>
-        <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
-          <Typography
-            variant="h2"
-            sx={{
-              fontSize: { xs: "2rem", md: "2.5rem" },
-              fontWeight: 700,
-              color: "text.primary",
-              mb: 2,
-            }}
-          >
-            Featured Projects
-          </Typography>
-          <Typography
-            variant="body1"
-            sx={{
-              fontSize: { xs: "1rem", md: "1.1rem" },
-              color: "text.secondary",
-              maxWidth: 700,
-              mx: "auto",
-            }}
-          >
-            Real-world software and hardware solutions built through learning,
-            innovation, and problem solving.
-          </Typography>
-        </Box>
-
-        {projects.map((project, index) => (
-          <Box key={index} sx={{ mb: { xs: 5, md: 6 } }}>
-            <Card
+          <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
+            <Typography
+              variant="h2"
               sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 3,
-                overflow: "hidden",
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 12px 24px rgba(59, 130, 246, 0.15)",
-                },
-                border: "1px solid rgba(15, 23, 42, 0.12)",
+                fontSize: { xs: "2rem", md: "2.5rem" },
+                fontWeight: 700,
+                color: "text.primary",
+                mb: 2,
               }}
             >
-              <Grid container>
-                {index % 2 === 0 ? (
-                  <>
-                    <Grid
-                      size={{ xs: 12, md: 6 }}
-                      sx={{
-                        backgroundColor: "background.default",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        minHeight: { xs: 200, md: 300 },
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          color: "primary.main",
-                          fontSize: "1.2rem",
-                          fontWeight: 500,
-                        }}
-                      >
-                        Project Image Placeholder
-                      </Typography>
-                    </Grid>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                      <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography
-                          variant="h4"
-                          sx={{
-                            fontSize: { xs: "1.5rem", md: "1.75rem" },
-                            fontWeight: 700,
-                            color: "text.primary",
-                            mb: 1,
-                          }}
-                        >
-                          {project.name}
-                        </Typography>
-                        <Typography
-                          variant="subtitle1"
-                          sx={{
-                            fontSize: { xs: "1rem", md: "1.1rem" },
-                            fontWeight: 500,
-                            color: "primary.main",
-                            mb: 3,
-                          }}
-                        >
-                          {project.tagline}
-                        </Typography>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "primary.main",
-                              mb: 1,
-                            }}
-                          >
-                            Problem
-                          </Typography>
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontSize: "0.9rem",
-                              color: "text.secondary",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {project.problem}
-                          </Typography>
-                        </Box>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "primary.main",
-                              mb: 1,
-                            }}
-                          >
-                            Solution
-                          </Typography>
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontSize: "0.9rem",
-                              color: "text.secondary",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {project.solution}
-                          </Typography>
-                        </Box>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "text.primary",
-                              mb: 2,
-                            }}
-                          >
-                            Key Features
-                          </Typography>
-                          <Box
-                            sx={{
-                              display: "grid",
-                              gridTemplateColumns: {
-                                xs: "1fr",
-                                sm: "repeat(2, 1fr)",
-                              },
-                              gap: 1.5,
-                            }}
-                          >
-                            {project.features.map((feature, featureIndex) => (
-                              <Box
-                                key={featureIndex}
-                                sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                <Box
-                                  sx={{
-                                    width: 6,
-                                    height: 6,
-                                    borderRadius: "50%",
-                                    backgroundColor: "primary.main",
-                                    mr: 2,
-                                    flexShrink: 0,
-                                  }}
-                                />
-                                <Typography
-                                  variant="body2"
-                                  sx={{
-                                    fontSize: "0.85rem",
-                                    color: "text.secondary",
-                                  }}
-                                >
-                                  {feature}
-                                </Typography>
-                              </Box>
-                            ))}
-                          </Box>
-                        </Box>
-
-                        <Box sx={{ mb: 4 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "text.primary",
-                              mb: 2,
-                            }}
-                          >
-                            Technologies
-                          </Typography>
-                          <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                            {project.technologies.map((tech, techIndex) => (
-                              <Chip
-                                key={techIndex}
-                                label={tech}
-                                sx={{
-                                  backgroundColor: "rgba(15, 23, 42, 0.04)",
-                                  color: "primary.main",
-                                  border: "1px solid rgba(59, 130, 246, 0.3)",
-                                  fontWeight: 500,
-                                  fontSize: "0.8rem",
-                                }}
-                              />
-                            ))}
-                          </Stack>
-                        </Box>
-
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                          <Button
-                            variant="contained"
-                            startIcon={<GitHubIcon />}
-                            href={project.github}
-                            target="_blank"
-                            sx={{
-                              backgroundColor: "primary.main",
-                              color: "text.primary",
-                              fontWeight: 600,
-                              py: 1.2,
-                              px: 2.5,
-                              textTransform: "none",
-                              borderRadius: 2,
-                              transition: "all 0.3s ease",
-                              "&:hover": {
-                                backgroundColor: "primary.dark",
-                                transform: "translateY(-2px)",
-                                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.12)",
-                              },
-                            }}
-                          >
-                            GitHub
-                          </Button>
-                          <Button
-                            variant="outlined"
-                            startIcon={<LaunchIcon />}
-                            disabled
-                            sx={{
-                              borderColor: "rgba(15, 23, 42, 0.2)",
-                              color: "text.secondary",
-                              fontWeight: 600,
-                              py: 1.2,
-                              px: 2.5,
-                              textTransform: "none",
-                              borderRadius: 2,
-                              transition: "all 0.3s ease",
-                              "&:hover": {
-                                borderColor: "primary.main",
-                                backgroundColor: "rgba(15, 23, 42, 0.04)",
-                              },
-                            }}
-                          >
-                            Live Demo
-                          </Button>
-                        </Stack>
-                      </CardContent>
-                    </Grid>
-                  </>
-                ) : (
-                  <>
-                    <Grid size={{ xs: 12, md: 6 }}>
-                      <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                        <Typography
-                          variant="h4"
-                          sx={{
-                            fontSize: { xs: "1.5rem", md: "1.75rem" },
-                            fontWeight: 700,
-                            color: "text.primary",
-                            mb: 1,
-                          }}
-                        >
-                          {project.name}
-                        </Typography>
-                        <Typography
-                          variant="subtitle1"
-                          sx={{
-                            fontSize: { xs: "1rem", md: "1.1rem" },
-                            fontWeight: 500,
-                            color: "primary.main",
-                            mb: 3,
-                          }}
-                        >
-                          {project.tagline}
-                        </Typography>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "primary.main",
-                              mb: 1,
-                            }}
-                          >
-                            Problem
-                          </Typography>
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontSize: "0.9rem",
-                              color: "text.secondary",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {project.problem}
-                          </Typography>
-                        </Box>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "primary.main",
-                              mb: 1,
-                            }}
-                          >
-                            Solution
-                          </Typography>
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontSize: "0.9rem",
-                              color: "text.secondary",
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {project.solution}
-                          </Typography>
-                        </Box>
-
-                        <Box sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "text.primary",
-                              mb: 2,
-                            }}
-                          >
-                            Key Features
-                          </Typography>
-                          <Box
-                            sx={{
-                              display: "grid",
-                              gridTemplateColumns: {
-                                xs: "1fr",
-                                sm: "repeat(2, 1fr)",
-                              },
-                              gap: 1.5,
-                            }}
-                          >
-                            {project.features.map((feature, featureIndex) => (
-                              <Box
-                                key={featureIndex}
-                                sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                }}
-                              >
-                                <Box
-                                  sx={{
-                                    width: 6,
-                                    height: 6,
-                                    borderRadius: "50%",
-                                    backgroundColor: "primary.main",
-                                    mr: 2,
-                                    flexShrink: 0,
-                                  }}
-                                />
-                                <Typography
-                                  variant="body2"
-                                  sx={{
-                                    fontSize: "0.85rem",
-                                    color: "text.secondary",
-                                  }}
-                                >
-                                  {feature}
-                                </Typography>
-                              </Box>
-                            ))}
-                          </Box>
-                        </Box>
-
-                        <Box sx={{ mb: 4 }}>
-                          <Typography
-                            variant="subtitle2"
-                            sx={{
-                              fontSize: "0.95rem",
-                              fontWeight: 600,
-                              color: "text.primary",
-                              mb: 2,
-                            }}
-                          >
-                            Technologies
-                          </Typography>
-                          <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                            {project.technologies.map((tech, techIndex) => (
-                              <Chip
-                                key={techIndex}
-                                label={tech}
-                                sx={{
-                                  backgroundColor: "rgba(15, 23, 42, 0.04)",
-                                  color: "primary.main",
-                                  border: "1px solid rgba(59, 130, 246, 0.3)",
-                                  fontWeight: 500,
-                                  fontSize: "0.8rem",
-                                }}
-                              />
-                            ))}
-                          </Stack>
-                        </Box>
-
-                        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                          <Button
-                            variant="contained"
-                            startIcon={<GitHubIcon />}
-                            href={project.github}
-                            target="_blank"
-                            sx={{
-                              backgroundColor: "primary.main",
-                              color: "text.primary",
-                              fontWeight: 600,
-                              py: 1.2,
-                              px: 2.5,
-                              textTransform: "none",
-                              borderRadius: 2,
-                              transition: "all 0.3s ease",
-                              "&:hover": {
-                                backgroundColor: "primary.dark",
-                                transform: "translateY(-2px)",
-                                boxShadow: "0 8px 20px rgba(15, 23, 42, 0.12)",
-                              },
-                            }}
-                          >
-                            GitHub
-                          </Button>
-                          <Button
-                            variant="outlined"
-                            startIcon={<LaunchIcon />}
-                            disabled
-                            sx={{
-                              borderColor: "rgba(15, 23, 42, 0.2)",
-                              color: "text.secondary",
-                              fontWeight: 600,
-                              py: 1.2,
-                              px: 2.5,
-                              textTransform: "none",
-                              borderRadius: 2,
-                              transition: "all 0.3s ease",
-                              "&:hover": {
-                                borderColor: "primary.main",
-                                backgroundColor: "rgba(15, 23, 42, 0.04)",
-                              },
-                            }}
-                          >
-                            Live Demo
-                          </Button>
-                        </Stack>
-                      </CardContent>
-                    </Grid>
-                    <Grid
-                      size={{ xs: 12, md: 6 }}
-                      sx={{
-                        backgroundColor: "background.default",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        minHeight: { xs: 200, md: 300 },
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          color: "primary.main",
-                          fontSize: "1.2rem",
-                          fontWeight: 500,
-                        }}
-                      >
-                        Project Image Placeholder
-                      </Typography>
-                    </Grid>
-                  </>
-                )}
-              </Grid>
-            </Card>
+              Featured Projects
+            </Typography>
+            <Typography
+              variant="body1"
+              sx={{
+                fontSize: { xs: "1rem", md: "1.1rem" },
+                color: "text.secondary",
+                maxWidth: 700,
+                mx: "auto",
+              }}
+            >
+              Top 4 repositories selected from my GitHub profile across Cybersecurity, Java Backend, Computer Vision, and Containerized Full-Stack development.
+            </Typography>
           </Box>
-        ))}
-      </Container>
+
+          <Grid container spacing={4}>
+            {topProjects.map((project) => (
+              <Grid key={project.name} size={{ xs: 12, md: 6 }}>
+                <Card
+                  sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    backgroundColor: "background.paper",
+                    borderRadius: 3,
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                      transform: "translateY(-6px)",
+                      boxShadow: "0 16px 32px rgba(59, 130, 246, 0.16)",
+                      borderColor: "rgba(59, 130, 246, 0.4)",
+                    },
+                    border: "1px solid rgba(59, 130, 246, 0.18)",
+                  }}
+                >
+                  <CardContent
+                    sx={{
+                      p: { xs: 3, md: 4 },
+                      display: "flex",
+                      flexDirection: "column",
+                      flexGrow: 1,
+                    }}
+                  >
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      spacing={1}
+                      sx={{ mb: 1.5 }}
+                    >
+                      <Chip
+                        label={project.category}
+                        size="small"
+                        sx={{
+                          bgcolor: "rgba(59,130,246,0.12)",
+                          color: "primary.main",
+                          fontWeight: 600,
+                          border: "1px solid rgba(59,130,246,0.25)",
+                        }}
+                      />
+                    </Stack>
+
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        fontSize: { xs: "1.35rem", md: "1.6rem" },
+                        fontWeight: 700,
+                        color: "text.primary",
+                        mb: 0.5,
+                        wordBreak: "break-word",
+                      }}
+                    >
+                      {project.name}
+                    </Typography>
+
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        color: "primary.main",
+                        fontWeight: 600,
+                        mb: 2,
+                      }}
+                    >
+                      {project.tagline}
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: "text.secondary",
+                        lineHeight: 1.7,
+                        mb: 2.5,
+                      }}
+                    >
+                      {project.description}
+                    </Typography>
+
+                    <Divider sx={{ borderColor: "divider", mb: 2 }} />
+
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        color: "text.primary",
+                        fontWeight: 700,
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em",
+                        mb: 1,
+                      }}
+                    >
+                      Key Implemented Features
+                    </Typography>
+
+                    <Stack spacing={0.75} sx={{ mb: 3 }}>
+                      {project.features.map((feature) => (
+                        <Stack key={feature} direction="row" spacing={1} alignItems="center">
+                          <CheckCircleIcon sx={{ fontSize: 16, color: "primary.main", flexShrink: 0 }} />
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                            {feature}
+                          </Typography>
+                        </Stack>
+                      ))}
+                    </Stack>
+
+                    <Box sx={{ mt: "auto" }}>
+                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mb: 3 }}>
+                        {project.technologies.map((tech) => (
+                          <Chip
+                            key={tech}
+                            label={tech}
+                            size="small"
+                            sx={{
+                              bgcolor: "rgba(59,130,246,0.08)",
+                              color: "text.primary",
+                              border: "1px solid rgba(59,130,246,0.2)",
+                              fontSize: "0.75rem",
+                            }}
+                          />
+                        ))}
+                      </Box>
+
+                      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                        <Button
+                          variant="outlined"
+                          startIcon={<GitHubIcon />}
+                          component="a"
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          fullWidth
+                          sx={{
+                            borderRadius: 2.5,
+                            py: 1,
+                            borderColor: "rgba(59,130,246,0.5)",
+                            color: "primary.main",
+                            fontWeight: 600,
+                            "&:hover": {
+                              borderColor: "primary.main",
+                              backgroundColor: "rgba(59,130,246,0.08)",
+                            },
+                          }}
+                        >
+                          GitHub Repo
+                        </Button>
+
+                        {project.demo && (
+                          <Button
+                            variant="contained"
+                            startIcon={<LaunchIcon />}
+                            component="a"
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            fullWidth
+                            sx={{
+                              borderRadius: 2.5,
+                              py: 1,
+                              fontWeight: 600,
+                            }}
+                          >
+                            Live Demo
+                          </Button>
+                        )}
+                      </Stack>
+                    </Box>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
       </Box>
       <Footer />
     </Box>

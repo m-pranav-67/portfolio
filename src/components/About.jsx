@@ -54,7 +54,7 @@ function About() {
                   🎓 Education
                 </Typography>
                 <Typography color="text.secondary">
-                  B.Tech Computer Science and Business Systems
+                  B.Tech CSBS — Sri Eshwar College of Engineering (CGPA: 8.64)
                 </Typography>
               </Box>
 
@@ -63,10 +63,10 @@ function About() {
                   variant="subtitle2"
                   sx={{ color: "primary.main", fontWeight: 700, mb: 0.75 }}
                 >
-                  💻 Projects
+                  💼 Traineeships
                 </Typography>
                 <Typography color="text.secondary">
-                  Real-world software & hardware solutions
+                  MERN Stack Trainee (2026) & AI Trainee (2025) at Maiyyam
                 </Typography>
               </Box>
 
@@ -78,7 +78,7 @@ function About() {
                   🏆 Activities
                 </Typography>
                 <Typography color="text.secondary">
-                  Hackathons • Technical Events • MUN
+                  Hackathons • Model United Nations (MUN) • Competitive Coding
                 </Typography>
               </Box>
 
@@ -87,10 +87,10 @@ function About() {
                   variant="subtitle2"
                   sx={{ color: "primary.main", fontWeight: 700, mb: 0.75 }}
                 >
-                  🎯 Short-Term Goal
+                  💻 Coding Profiles
                 </Typography>
                 <Typography color="text.secondary">
-                  Master DevOps, Linux, Cloud and Automation.
+                  LeetCode (1,644 Max Rating) • CodeChef (100+) • SkillRack (710+)
                 </Typography>
               </Box>
 
@@ -99,10 +99,10 @@ function About() {
                   variant="subtitle2"
                   sx={{ color: "primary.main", fontWeight: 700, mb: 0.75 }}
                 >
-                  🌍 Long-Term Goal
+                  🎯 Focus Areas
                 </Typography>
                 <Typography color="text.secondary">
-                  Become a DevOps Engineer and contribute to impactful global engineering teams.
+                  Full-Stack Engineering, AI/RAG Systems, and DevOps Automation
                 </Typography>
               </Box>
             </Stack>
@@ -128,18 +128,18 @@ function About() {
               variant="body1"
               sx={{ color: "text.secondary", lineHeight: 1.8, mb: 3 }}
             >
-              I'm Pranav M, a Computer Science and Business Systems student at Sri Eshwar College of Engineering with a strong interest in DevOps, Linux, cloud technologies, and modern web development. I enjoy transforming ideas into practical solutions, whether it's developing AI-powered applications, building full-stack web platforms, or designing technology that addresses real-world challenges.
+              I'm Pranav M, a B.Tech Computer Science and Business Systems student at Sri Eshwar College of Engineering (2025–2029) with a CGPA of 8.64. I specialize in building full-stack web applications, AI/RAG pipelines, and containerized DevOps workflows.
             </Typography>
 
             <Typography
               variant="body1"
               sx={{ color: "text.secondary", lineHeight: 1.8, mb: 3 }}
             >
-              My learning philosophy is simple: Build. Learn. Improve. Every project I undertake strengthens my technical skills while helping me understand how technology creates meaningful impact.
+              Through hands-on traineeships in MERN Stack and Artificial Intelligence at Maiyyam, I have built production-style platforms including QualiPilot (automated test orchestration), AstraQ (post-quantum cryptography readiness), IntelliGuard (LLM + RAG compliance assistant), Sangam, and a real-time Driver Drowsiness Detection System.
             </Typography>
 
             <Typography variant="body1" sx={{ color: "text.secondary", lineHeight: 1.8 }}>
-              In the short term, my goal is to master DevOps, Linux, cloud technologies, and automation through hands-on projects. In the long term, I aspire to become a DevOps Engineer, contribute to globally impactful products, and continuously innovate throughout my career.
+              Beyond coursework and projects, I actively compete in hackathons and Model United Nations conferences—earning Top 3 Experienced Delegate at SNS'I MUN, Honourable Mention at K'MUN, and Top 7 at SELF-E Hackathon—while sharpening my problem-solving skills on LeetCode, CodeChef, and SkillRack.
             </Typography>
           </Paper>
         </Grid>
