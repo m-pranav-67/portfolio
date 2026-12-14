@@ -1,5 +1,5 @@
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import DescriptionIcon from "@mui/icons-material/Description";
+import DownloadIcon from "@mui/icons-material/Download";
 
 import {
   Container,
@@ -10,9 +10,11 @@ import {
   Avatar,
   Paper,
   Box,
+  Chip,
 } from "@mui/material";
 
 import { Link } from "react-router-dom";
+import { personalInfo } from "../data/resumeData";
 
 function Hero() {
   return (
@@ -95,33 +97,42 @@ function Hero() {
               mb: 1,
             }}
           >
-            Pranav M
+            {personalInfo.name}
           </Typography>
 
           <Typography
             variant="h6"
-            sx={{ color: "text.secondary", mb: 1 }}
+            sx={{ color: "text.secondary", mb: 1.5 }}
           >
-            Computer Science Student
+            B.Tech CSBS • Sri Eshwar College of Engineering
           </Typography>
 
-          <Typography
-            variant="subtitle1"
-            sx={{ color: "primary.main", mb: 3, fontWeight: 600 }}
-          >
-            DevOps • MERN Stack • Linux
-          </Typography>
+          <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 3 }}>
+            {["Full-Stack (MERN & FastAPI)", "AI / ML & RAG", "DevOps & Docker"].map((role) => (
+              <Chip
+                key={role}
+                label={role}
+                size="small"
+                sx={{
+                  bgcolor: "rgba(59,130,246,0.12)",
+                  color: "primary.main",
+                  border: "1px solid rgba(59,130,246,0.28)",
+                  fontWeight: 600,
+                }}
+              />
+            ))}
+          </Stack>
 
           <Typography
             variant="subtitle1"
             sx={{
-              color: "text.secondary",
-              mb: 3,
-              fontWeight: 500,
+              color: "text.primary",
+              mb: 2,
+              fontWeight: 600,
               letterSpacing: "0.01em",
             }}
           >
-            Learning, Building, and Improving Every Day.
+            {personalInfo.tagline}
           </Typography>
 
           <Typography
@@ -133,7 +144,7 @@ function Hero() {
               mb: 4,
             }}
           >
-            I enjoy building practical software solutions while continuously exploring DevOps, Linux, cloud technologies, and modern web development. Every project I build is an opportunity to learn, innovate, and solve real-world problems.
+            {personalInfo.summary}
           </Typography>
 
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -165,29 +176,28 @@ function Hero() {
             <Button
               variant="outlined"
               size="large"
-              startIcon={<DescriptionIcon />}
+              startIcon={<DownloadIcon />}
               component="a"
-              href="/resume/Pranav_resume.pdf"
-              target="_blank"
-              rel="noopener"
+              href={personalInfo.resumePath}
+              download="Pranav_M_Resume.pdf"
               sx={{
                 minWidth: 180,
                 borderRadius: 3,
                 py: 1.5,
                 borderColor: "rgba(59,130,246,0.55)",
-                color: "text.secondary",
+                color: "text.primary",
                 fontWeight: 600,
                 textTransform: "none",
                 transition: "all 0.3s ease",
                 '&:hover': {
                   borderColor: "rgba(59,130,246,0.85)",
-                  backgroundColor: "rgba(59,130,246,0.05)",
+                  backgroundColor: "rgba(59,130,246,0.08)",
                   transform: "translateY(-2px)",
                   boxShadow: "0 8px 20px rgba(59, 130, 246, 0.15)",
                 },
               }}
             >
-               View Resume
+               Download Resume
             </Button>
           </Stack>
         </Grid>
